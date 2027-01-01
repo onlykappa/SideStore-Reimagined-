@@ -222,6 +222,9 @@ public struct ConsoleLogView: View {
     @State private var showTimestamp: Bool = false
     @State private var showShareSheet: Bool = false
     @State private var showFileImporter: Bool = false
+    @State private var safeDiagnosticsURL: URL?
+    @State private var showSafeDiagnostics = false
+    @State private var diagnosticsFailed = false
     @State private var fontSize: CGFloat = 12
     @State private var visibleIndices: Set<Int> = []
     @State private var showCopiedBanner: Bool = false
@@ -299,6 +302,23 @@ public struct ConsoleLogView: View {
                 
                 #if !os(tvOS)
                 Menu {
+                    SwiftUI.Button("Export Safe Diagnostics") {
+                        Task {
+                            do {
+                                safeDiagnosticsURL = try await SafeDiagnostics.shared.export()
+                                showSafeDiagnostics = true
+                            } catch {
+                                diagnosticsFailed = true
+                            }
+                        }
+                    }
+                    SwiftUI.Button("Clear Safe Diagnostics", role: .destructive) {
+                        Task {
+                            do { try await SafeDiagnostics.shared.clear() }
+                            catch { diagnosticsFailed = true }
+                        }
+                    }
+                    Divider()
                     SwiftUI.Button(action: {
                         viewModel.setSource(.console)
                     }) {
@@ -485,6 +505,16 @@ public struct ConsoleLogView: View {
         #if !os(tvOS)
         .sheet(isPresented: $showShareSheet) {
             ActivityViewController(activityItems: [viewModel.activeLogURL])
+        }
+        .sheet(isPresented: $showSafeDiagnostics) {
+            if let url = safeDiagnosticsURL {
+                ActivityViewController(activityItems: [url])
+            }
+        }
+        .alert("Diagnostics unavailable", isPresented: $diagnosticsFailed) {
+            SwiftUI.Button("OK", role: .cancel) { }
+        } message: {
+            Text("The diagnostics file could not be read or updated. Please try again.")
         }
         .fileImporter(
             isPresented: $showFileImporter,

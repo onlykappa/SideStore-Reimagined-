@@ -21,6 +21,7 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
     
     private var appleIDEmailAddress: String?
     private var requiresPostAuthFlow = false
+    private var diagnosticAttempt = UUID()
     
     let signInHandler: SignInHandler
     let anisetteServerHandler: AnisetteServerHandler
@@ -82,9 +83,11 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
             }
             
             try await self.finalizeAuthentication(result: .success(authResult))
+            await SafeDiagnostics.shared.record(.signIn, .succeeded, attempt: diagnosticAttempt)
             self.setProgress(100)
             return authResult
         } catch {
+            await SafeDiagnostics.shared.record(.signIn, error is CancellationError ? .cancelled : .failed, attempt: diagnosticAttempt)
             self.debugLog("[SignInOperation] execute caught error during authentication: \(error). Cleaning up...")
             if !AuthManager.shared.hasStoredPassword &&
                !AuthManager.shared.hasStoredXcodeToken
@@ -109,6 +112,7 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
         try await self.saveTeamAndAccount(team, makeActive: true)
         reportProgress(stepWeight * 2)
 
+        await SafeDiagnostics.shared.record(.provisioning, .started, attempt: diagnosticAttempt)
         let authResult = try await self.provision(
             team: team,
             session: session,
@@ -116,6 +120,7 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
             reportProgress: reportProgress
         )
         
+        await SafeDiagnostics.shared.record(.provisioning, .succeeded, attempt: diagnosticAttempt)
         return authResult
     }
 
@@ -127,6 +132,8 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
             let (appleID, password) = try await handler.credentials()
             if self.isCancelled { throw OperationError.cancelled }
             
+            diagnosticAttempt = UUID()
+            await SafeDiagnostics.shared.record(.signIn, .started, attempt: diagnosticAttempt)
             do {
                 let (account, session) = try await self.signIn(appleID: appleID, password: password)
                 self.debugLog("[SignInOperation] authenticationLoop: signIn succeeded.")
@@ -145,30 +152,54 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
     private func signIn(appleID: String, password: String) async throws -> (ALTAccount, ALTAppleAPISession) {
         self.appleIDEmailAddress = appleID
         
-        let anisetteData = try await self.getAnisetteData()
+        await SafeDiagnostics.shared.record(.anisette, .started, attempt: diagnosticAttempt)
+        let anisetteData: ALTAnisetteData
+        do {
+            anisetteData = try await self.getAnisetteData()
+            await SafeDiagnostics.shared.record(.anisette, .succeeded, attempt: diagnosticAttempt)
+        } catch {
+            await SafeDiagnostics.shared.record(.anisette, .failed, attempt: diagnosticAttempt, code: (error as NSError).code)
+            throw error
+        }
         let handler = self.signInHandler
         
         let xcodeVersion = await AnisetteConfigManager.shared.resolvedXcodeVersion()
 
-        let (account, session) = try await AuthManager.shared.signIn(
-            appleID: appleID,
-            password: password,
-            anisetteData: anisetteData,
-            xcodeVersion: xcodeVersion,
-            accountRepairHandler: { url, message in
-                await handler.accountRepair(url: url, message: message)
-            },
-            verificationHandler: { request in
-                try await handler.verificationCode(for: request)
+        await SafeDiagnostics.shared.record(.appleAuthentication, .started, attempt: diagnosticAttempt)
+        do {
+            let (account, session) = try await AuthManager.shared.signIn(
+                appleID: appleID,
+                password: password,
+                anisetteData: anisetteData,
+                xcodeVersion: xcodeVersion,
+                accountRepairHandler: { url, message in
+                    await handler.accountRepair(url: url, message: message)
+                },
+                verificationHandler: { [diagnosticAttempt] request in
+                    await SafeDiagnostics.shared.record(.verification, .started, attempt: diagnosticAttempt)
+                    // Record that verification was requested; never record its contents.
+                    return try await handler.verificationCode(for: request)
+                }
+            )
+        
+            await SafeDiagnostics.shared.record(.appleAuthentication, .succeeded, attempt: diagnosticAttempt)
+            AuthManager.shared.adsid = session.dsid
+            AuthManager.shared.xcodeToken = session.authToken
+            AuthManager.shared.currentAppleID = appleID
+            AuthManager.shared.password = password
+        
+            return (account, session)
+        } catch {
+            let code: Int
+            if let serverError = error as? SideSign.ServerError,
+               case .underlyingError(let appleCode, _) = serverError {
+                code = appleCode
+            } else {
+                code = (error as NSError).code
             }
-        )
-        
-        AuthManager.shared.adsid = session.dsid
-        AuthManager.shared.xcodeToken = session.authToken
-        AuthManager.shared.currentAppleID = appleID
-        AuthManager.shared.password = password
-        
-        return (account, session)
+            await SafeDiagnostics.shared.record(.appleAuthentication, .failed, attempt: diagnosticAttempt, code: code)
+            throw error
+        }
     }
 
 

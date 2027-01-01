@@ -104,3 +104,7 @@ tmp
 
 scratch*.sh
 *.sh
+# Versioned fork documentation and helpers
+!docs/*.md
+!HANDOFF.md
+!scripts/reimagined/*.sh

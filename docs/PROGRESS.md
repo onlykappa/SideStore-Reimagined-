@@ -44,3 +44,10 @@ superseded when the diagnostic error-code improvements were pushed.
 
 This Linux workspace has no Xcode or Swift compiler. No IPA or successful device
 login is claimed until its corresponding validation is recorded here.
+
+## Requested toolchain update
+
+- Workflow now requests `runs-on: xcode-27` and Xcode `27.2`, matching upstream
+  as requested by the owner.
+- YAML parsed successfully and both exact values were verified locally.
+- The next run must confirm runner assignment, compilation, and packaging.

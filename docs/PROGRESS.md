@@ -18,8 +18,11 @@
 - Stored patch matches the exact upstream diff (including tests), SHA-256:
   `fc89fab3544fa216137d821281ae6cf187848f5466435c6d27461264f8665679`.
 - Source and docs pushed to the owner's `develop` branch.
-- Mac build requested: https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53183470222
+- Mac build requested: https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53184026830
   (queued at last observation).
+
+The current source checkpoint is `42043e08`. An earlier queued run was
+superseded when the diagnostic error-code improvements were pushed.
 
 ## Pending
 

@@ -96,3 +96,15 @@ failures, and test on a device before distributing an IPA. Keep raw personal log
 Apple credentials, pairing files, certificates, and keys out of Git and Actions.
 Retain upstream license/attribution and the source for any distributed binary.
 Do not submit automated PRs/issues/comments to the upstream SideStore project.
+
+## Copy/paste handoff for the main team
+
+> Continue the personal fork at https://github.com/onlykappa/SideStore-Reimagined-
+> on `develop`. Read HANDOFF.md, docs/PROGRESS.md, and the fork-specific AGENTS.md.
+> The reviewed login patch and safe diagnostics are committed. Check the latest
+> Build SideStore Reimagined Actions run; fix compile/test/archive failures if
+> needed, then deliver the IPA and coordinate physical-device testing of login,
+> 2FA, app refresh, self-refresh, and session retention. Keep changes in this
+> fork. Never commit credentials, raw personal logs, pairing files, or keys, and
+> do not post to the upstream project. Report verified results and remaining
+> failures separately.

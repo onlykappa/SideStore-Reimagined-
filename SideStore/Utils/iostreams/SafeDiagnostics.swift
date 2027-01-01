@@ -6,7 +6,7 @@ actor SafeDiagnostics {
     static let shared = SafeDiagnostics()
 
     enum Stage: String, Codable, Sendable {
-        case signIn, anisette, appleAuthentication, verification, provisioning, appOperation
+        case signIn, anisette, appleAuthentication, verification, provisioning, appOperation, refresh
     }
 
     enum Outcome: String, Codable, Sendable {

@@ -24,7 +24,7 @@ Repository: https://github.com/onlykappa/SideStore-Reimagined-
   versioned source of truth: do not commit a private, unpushed submodule SHA.
 - `SafeDiagnostics` is a separate actor-backed JSONL event log. It records only
   UTC time, a random operation/attempt ID, fixed stage/outcome enums, and an
-  optional numeric error code. Two files are capped at 256 KiB each, plus one
+  optional numeric error code (Apple codes and Anisette HTTP status are preserved). Two files are capped at 256 KiB each, plus one
   replaceable export. The directory is excluded from backups.
 - Sign-in, Anisette, Apple auth, 2FA requests, provisioning, and app operations
   produce events. No credentials, raw errors, headers, device IDs, server URLs,

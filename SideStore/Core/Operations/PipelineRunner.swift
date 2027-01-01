@@ -235,7 +235,10 @@ final class PipelineRunner: Sendable
     
     func performOperation(for operation: AppOperation, handler: PipelineExecutionHandler, group: RefreshGroup, operationsCount: Int = 1) async throws {
         let diagnosticAttempt = UUID()
-        await SafeDiagnostics.shared.record(.appOperation, .started, attempt: diagnosticAttempt)
+        let diagnosticStage: SafeDiagnostics.Stage
+        if case .refresh = operation { diagnosticStage = .refresh }
+        else { diagnosticStage = .appOperation }
+        await SafeDiagnostics.shared.record(diagnosticStage, .started, attempt: diagnosticAttempt)
         debugLog("[AppManager] performOperation: Starting execution for app: \(operation.bundleIdentifier)")
         defer {
             // request update view context's in-mem coredata caches (coz we worked so far on bg context)
@@ -284,7 +287,7 @@ final class PipelineRunner: Sendable
                 try await scheduleNotifOp.execute()
             }
             await CellularRefreshManager.shared.turnOnDataIfNeeded()
-            await SafeDiagnostics.shared.record(.appOperation, .succeeded, attempt: diagnosticAttempt)
+            await SafeDiagnostics.shared.record(diagnosticStage, .succeeded, attempt: diagnosticAttempt)
         } catch {
             await CellularRefreshManager.shared.turnOnDataIfNeeded()
             progress.set(nil, for: operation)
@@ -292,7 +295,7 @@ final class PipelineRunner: Sendable
             let elapsed = CFAbsoluteTimeGetCurrent() - group.operationStartTime
             let isCancelled = Task.isCancelled || error is CancellationError
             let status = isCancelled ? "CANCELLED" : "FAILED"
-            await SafeDiagnostics.shared.record(.appOperation, isCancelled ? .cancelled : .failed, attempt: diagnosticAttempt, code: (error as NSError).code)
+            await SafeDiagnostics.shared.record(diagnosticStage, isCancelled ? .cancelled : .failed, attempt: diagnosticAttempt, code: SafeDiagnostics.numericCode(error))
             if isCancelled {
                 debugLog("[AppManager] performOperation: Execution CANCELLED for app: \(operation.bundleIdentifier)")
             } else {

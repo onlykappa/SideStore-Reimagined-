@@ -113,15 +113,20 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
         reportProgress(stepWeight * 2)
 
         await SafeDiagnostics.shared.record(.provisioning, .started, attempt: diagnosticAttempt)
-        let authResult = try await self.provision(
-            team: team,
-            session: session,
-            stepWeight: stepWeight,
-            reportProgress: reportProgress
-        )
+        do {
+            let authResult = try await self.provision(
+                team: team,
+                session: session,
+                stepWeight: stepWeight,
+                reportProgress: reportProgress
+            )
         
-        await SafeDiagnostics.shared.record(.provisioning, .succeeded, attempt: diagnosticAttempt)
-        return authResult
+            await SafeDiagnostics.shared.record(.provisioning, .succeeded, attempt: diagnosticAttempt)
+            return authResult
+        } catch {
+            await SafeDiagnostics.shared.record(.provisioning, .failed, attempt: diagnosticAttempt, code: SafeDiagnostics.numericCode(error))
+            throw error
+        }
     }
 
     private func authenticationLoop() async throws -> (account: ALTAccount, session: ALTAppleAPISession) {
@@ -143,6 +148,7 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
                 self.requiresPostAuthFlow = true
                 return (account, session)
             } catch {
+                await SafeDiagnostics.shared.record(.signIn, .failed, attempt: diagnosticAttempt, code: SafeDiagnostics.numericCode(error))
                 self.debugLog("[SignInOperation] authenticationLoop: Attempt failed with error: \(error)")
                 await handler.handleSignInResult(.failure(error))
             }
@@ -158,7 +164,7 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
             anisetteData = try await self.getAnisetteData()
             await SafeDiagnostics.shared.record(.anisette, .succeeded, attempt: diagnosticAttempt)
         } catch {
-            await SafeDiagnostics.shared.record(.anisette, .failed, attempt: diagnosticAttempt, code: (error as NSError).code)
+            await SafeDiagnostics.shared.record(.anisette, .failed, attempt: diagnosticAttempt, code: SafeDiagnostics.numericCode(error))
             throw error
         }
         let handler = self.signInHandler
@@ -190,14 +196,7 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
         
             return (account, session)
         } catch {
-            let code: Int
-            if let serverError = error as? SideSign.ServerError,
-               case .underlyingError(let appleCode, _) = serverError {
-                code = appleCode
-            } else {
-                code = (error as NSError).code
-            }
-            await SafeDiagnostics.shared.record(.appleAuthentication, .failed, attempt: diagnosticAttempt, code: code)
+            await SafeDiagnostics.shared.record(.appleAuthentication, .failed, attempt: diagnosticAttempt, code: SafeDiagnostics.numericCode(error))
             throw error
         }
     }

@@ -1,3 +1,20 @@
+# Instructions for the personal Reimagined fork
+
+The owner explicitly authorized building and maintaining this personal fork,
+including agent-authored source, diagnostics, commits, and GitHub Actions builds.
+Keep all progress in this repository. Do not submit changes or automated
+communications to upstream SideStore. The contribution/maintainer interaction
+rules retained below apply when contributing to upstream, not to work requested
+by this fork's owner. Preserve the upstream license and patch attribution.
+
+Read `HANDOFF.md` and `docs/PROGRESS.md` before continuing. Apply dependencies
+using `bash scripts/reimagined/prepare-dependencies.sh`; keep the reviewed patch
+in this repository rather than committing an unavailable submodule revision.
+Do not commit raw user logs, credentials, pairing data, certificates, or keys.
+Do not claim login or refresh works until physically tested.
+
+---
+
 # Agent Guidelines for SideStore
 
 A file for [guiding AI coding agents](https://agents.md/).

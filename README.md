@@ -1,3 +1,29 @@
+# SideStore Reimagined
+
+An unofficial personal SideStore fork focused on restoring Apple Account login
+(error **-20970**) and providing safe, shareable troubleshooting events.
+
+- **Team handoff:** [HANDOFF.md](HANDOFF.md)
+- **Current validation:** [docs/PROGRESS.md](docs/PROGRESS.md)
+- **Sanitized log findings:** [docs/LOG-FINDINGS.md](docs/LOG-FINDINGS.md)
+- **Build/download:** [GitHub Actions](https://github.com/onlykappa/SideStore-Reimagined-/actions/workflows/reimagined.yml)
+
+The patch is based on SideSign PR #15. It has not yet been validated on this
+user's device. An IPA artifact appears only after the Mac build succeeds; install
+it using an account/device signing tool such as iLoader. Apple free-account apps
+still expire after seven days and need refreshing.
+
+Safe diagnostics are available in the console screen's ellipsis menu under
+**Export Safe Diagnostics** and **Clear Safe Diagnostics**. They are distinct
+from upstream raw console logs. No diagnostic data uploads automatically.
+
+This project is independent of the upstream SideStore team. Upstream attribution
+and license are retained below and in `LICENSE`.
+
+---
+
+## Upstream README
+
 # SideStore
 
 > SideStore is an *untethered, community driven* alternative app store for non-jailbroken iOS devices 

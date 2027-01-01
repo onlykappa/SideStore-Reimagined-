@@ -13,7 +13,13 @@
 
 - Patch applies to the pinned SideSign dependency.
 - A second preparation run detects the patch without applying it again.
-- Git whitespace checks pass.
+- Git whitespace and shell syntax checks pass.
+- Workflow structure and raw-log exclusion checks pass.
+- Stored patch matches the exact upstream diff (including tests), SHA-256:
+  `fc89fab3544fa216137d821281ae6cf187848f5466435c6d27461264f8665679`.
+- Source and docs pushed to the owner's `develop` branch.
+- Mac build requested: https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53183470222
+  (queued at last observation).
 
 ## Pending
 

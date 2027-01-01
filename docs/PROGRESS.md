@@ -18,10 +18,10 @@
 - Stored patch matches the exact upstream diff (including tests), SHA-256:
   `fc89fab3544fa216137d821281ae6cf187848f5466435c6d27461264f8665679`.
 - Source and docs pushed to the owner's `develop` branch.
-- Mac build requested: https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53184026830
-  (failed during packaging; fixed below).
+- Latest Mac build: https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53186896713
+  (queued at last observation).
 
-The current source checkpoint is `42043e08`. An earlier queued run was
+The current source checkpoint is `6c903dea`. An earlier queued run was
 superseded when the diagnostic error-code improvements were pushed.
 
 ## First Mac run results
@@ -33,8 +33,8 @@ superseded when the diagnostic error-code improvements were pushed.
   ldid could not find the app binary.
 - Build/packaging targets are now explicitly phony. A local dry run with an
   existing `build/` directory confirms the archive command is invoked.
-- A replacement Mac run is requested by the fix commit; see the latest Actions
-  run for its result.
+- Replacement run `53186896713` is queued for a GitHub-hosted Mac. No IPA
+  artifact exists yet; source changes and verification results are saved here.
 
 ## Pending
 

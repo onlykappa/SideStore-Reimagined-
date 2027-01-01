@@ -18,10 +18,10 @@
 - Stored patch matches the exact upstream diff (including tests), SHA-256:
   `fc89fab3544fa216137d821281ae6cf187848f5466435c6d27461264f8665679`.
 - Source and docs pushed to the owner's `develop` branch.
-- Latest Mac build: https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53186896713
+- Latest Mac build: https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53189398281
   (queued at last observation).
 
-The current source checkpoint is `6c903dea`. An earlier queued run was
+The current source checkpoint is `88afc067`. An earlier queued run was
 superseded when the diagnostic error-code improvements were pushed.
 
 ## First Mac run results
@@ -51,3 +51,17 @@ login is claimed until its corresponding validation is recorded here.
   as requested by the owner.
 - YAML parsed successfully and both exact values were verified locally.
 - The next run must confirm runner assignment, compilation, and packaging.
+
+## Runner failure diagnosis
+
+- Run `53186896713` ended before any build steps ran. GitHub's annotations say:
+  "The job was not acquired by Runner of type hosted even after multiple attempts"
+  and "Due to capacity constraints, jobs targeting macOS arm64 runners may
+  experience longer queue times."
+- This is a runner acquisition failure, not a Swift compile or packaging result.
+- Run `53189398281`, using the owner's requested `xcode-27` label and Xcode
+  `27.2`, is queued with no runner assigned at last observation.
+- Listing this fork's self-hosted runners returns HTTP 403 from the connected
+  integration, so access to an `xcode-27` runner cannot be verified here.
+- Upstream runner labels do not themselves grant this fork access to upstream
+  private runners. Keep the requested settings until the owner chooses otherwise.

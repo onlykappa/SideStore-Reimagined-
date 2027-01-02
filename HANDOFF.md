@@ -64,9 +64,9 @@ does not explain the repeated Apple -20970 response.
    ```
 
 3. Alternatively, use **Actions → Build SideStore Reimagined → Run workflow**.
-   This workflow requests the `xcode-27` runner label and Xcode `27.2`, matching
-   upstream. It needs no Apple credentials or signing secrets. A runner with
-   that label must be available to this repository.
+   On this experimental branch, the owner approved the working build-11 setup:
+   `macos-15-intel` with the image's latest stable Xcode. The workflow needs no
+   Apple credentials or signing secrets.
 4. Download the `SideStore-Reimagined-<run>` artifact, extract its IPA on Windows,
    and sign/install with iLoader. The packaged IPA is not Apple-signed and must
    be signed for the user's account/device by the installer.

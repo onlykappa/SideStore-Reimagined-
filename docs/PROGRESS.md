@@ -1,5 +1,13 @@
 # Progress
 
+## Latest device result
+
+Build 12 is installed and its new identity marker appears in the user's log.
+Both app identity headers are present and `cpd` matches, but Apple still returns
+-20970 at init. Later attempts also hit Anisette HTTP 503 Busy. The live login
+problem remains unresolved. See `docs/BUILD-12-DEVICE-RESULT.md` for the next
+controlled alternate-provider test; no further authentication code was changed.
+
 ## Current experimental branch
 
 - Branch: `fix/auth-identity-payload`, based on build 11 source `a1da68ce`.

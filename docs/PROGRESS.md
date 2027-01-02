@@ -124,3 +124,11 @@ login is claimed until its corresponding validation is recorded here.
 - Prepared a two-value Raw JSON test in the existing build, preserving all other
   settings and provisioning state; see `docs/CLIENT-PROFILE-TEST.md`.
 - This is a pending device test, not a confirmed authentication fix.
+
+## New community evidence
+
+The Raw JSON client-name/bundle test also failed according to the user. Newer
+SideInstaller 2.7.5 release notes and merged PR 297 describe retired shared serial
+handling and migration as their January 1 fix. That cause is not yet verified for
+this phone; requested only the displayed serial category. See
+`docs/COMMUNITY-FOLLOWUP.md` for sources and the current limits.

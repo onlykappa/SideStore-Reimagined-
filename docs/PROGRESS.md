@@ -9,7 +9,7 @@
 - Follow-up source and tests are prepared; see `docs/LOGIN-INIT-FAILURE.md`.
 - Verified locally: fresh patch applicability, migration from the first patch,
   repeatable preparation, byte-for-byte patch/source agreement, shell syntax,
-  and whitespace. Native Swift tests/build are pending.
+  and whitespace. Native Swift tests have now passed; archive/IPA is pending.
 - The owner approved proceeding with the working Intel setup used by build 11.
   The experimental build has been dispatched on `fix/auth-identity-payload`.
   It uses `macos-15-intel` and the image's latest stable Xcode, matching build 11.
@@ -82,3 +82,12 @@ login is claimed until its corresponding validation is recorded here.
   integration, so access to an `xcode-27` runner cannot be verified here.
 - Upstream runner labels do not themselves grant this fork access to upstream
   private runners. Keep the requested settings until the owner chooses otherwise.
+
+## Experimental build in progress
+
+- Run: https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53222920896
+- Source checkpoint: `6ba1c82b3010ab81ce132b282e795cec20546fb8`.
+- Runner assigned and patch applied successfully.
+- Safe-diagnostics tests and expanded login-request tests passed on the Mac.
+- Packaging tools / app archive / artifact upload still pending at this checkpoint.
+- No claim of live Apple login success; the next IPA requires phone testing.

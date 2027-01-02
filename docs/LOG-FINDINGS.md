@@ -16,3 +16,16 @@ in this repository.
 These observations support testing the patch; they do not prove it will resolve
 every failure in this environment. Never repeatedly reset pairing or alter
 authentication identities without capturing which stage actually failed.
+
+## Additional configuration files
+
+- The supplied Anisette JSON parses as a catalog of 22 server entries. It does
+  not identify the currently selected server, on-device mode, or active header
+  overrides, so it cannot establish the current authentication configuration.
+- The supplied Remote Pairing plist parses and has the fields and data types
+  expected by minimuxer's `RPPairingFile`. This validates structure only, not
+  whether the phone currently accepts the pairing.
+- Both originals are preserved only in the ignored local private-inputs folder.
+  No pairing keys, device identifiers, or raw configuration were committed.
+- Next diagnosis requires the current error and the active Anisette settings;
+  do not reset credentials/pairing or change servers based on these files alone.

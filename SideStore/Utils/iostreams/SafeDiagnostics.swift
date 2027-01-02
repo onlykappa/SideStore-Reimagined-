@@ -64,7 +64,7 @@ actor SafeDiagnostics {
         try prepareDirectory()
         // One bounded, replaceable snapshot; sharing is explicitly user initiated.
         let url = directory.appendingPathComponent("SideStore-Reimagined-Diagnostics.log")
-        var report = Data("SideStore Reimagined safe diagnostics v1\nPatch: SideSign PR #15 (963bb456)\n".utf8)
+        var report = Data("SideStore Reimagined safe diagnostics v1\nPatch: PR #15 + experimental matching cpd app identity (AuthIdentity-v2)\n".utf8)
         for file in [previousURL, currentURL] {
             if FileManager.default.fileExists(atPath: file.path) {
                 report.append(try Data(contentsOf: file))

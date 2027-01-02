@@ -1,5 +1,20 @@
 # Progress
 
+## Current experimental branch
+
+- Branch: `fix/auth-identity-payload`, based on build 11 source `a1da68ce`.
+- Build 11 produced an IPA, but the user reports -20970 on the phone.
+- The new console capture shows four successful Anisette fetches followed by
+  four init-stage Apple rejections; no password-proof completion or 2FA.
+- Follow-up source and tests are prepared; see `docs/LOGIN-INIT-FAILURE.md`.
+- Verified locally: fresh patch applicability, migration from the first patch,
+  repeatable preparation, byte-for-byte patch/source agreement, shell syntax,
+  and whitespace. Native Swift tests/build are pending.
+- Runner selection is awaiting the owner's answer because build 11 used the
+  working Intel workflow, unlike their earlier explicit xcode-27 request.
+
+The sections below retain earlier project history.
+
 ## Prepared locally
 
 - Reviewed supplied logs and saved a sanitized findings document.

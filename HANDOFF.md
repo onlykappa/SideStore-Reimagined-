@@ -1,5 +1,14 @@
 # SideStore Reimagined — team handoff
 
+## Experimental auth follow-up branch
+
+Read `docs/LOGIN-INIT-FAILURE.md` first on this branch. The active dependency patch
+is now `patches/sidesign-identity-followup.patch`; the original PR 15 diff is
+retained separately for attribution and comparison. Build 11 succeeded but its
+live login still failed at Apple's init request. This branch tests matching
+client metadata and adds privacy-conscious request-shape diagnostics. It has
+not been confirmed to fix login on a device.
+
 ## Goal
 
 Restore Apple Account sign-in after error -20970 and retain SideStore's existing

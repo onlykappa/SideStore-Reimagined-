@@ -115,3 +115,12 @@ login is claimed until its corresponding validation is recorded here.
   Install/sign the IPA with iLoader and retry sign-in once. If it fails, the
   new `AuthIdentity-v2` console line reports presence/matching booleans without
   revealing the actual identity values or credentials.
+
+## Provisioning reset and client-profile follow-up
+
+- The user clarified that the error after reset is -20970, not -45061.
+- Verified source path: Reset adi.pb clears the saved ADI blob and memory cache.
+- Compared app identity metadata with iLoader's documented isideload fixes.
+- Prepared a two-value Raw JSON test in the existing build, preserving all other
+  settings and provisioning state; see `docs/CLIENT-PROFILE-TEST.md`.
+- This is a pending device test, not a confirmed authentication fix.

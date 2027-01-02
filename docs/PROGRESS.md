@@ -2,11 +2,13 @@
 
 ## Latest device result
 
-Build 12 is installed and its new identity marker appears in the user's log.
-Both app identity headers are present and `cpd` matches, but Apple still returns
--20970 at init. Later attempts also hit Anisette HTTP 503 Busy. The live login
-problem remains unresolved. See `docs/BUILD-12-DEVICE-RESULT.md` for the next
-controlled alternate-provider test; no further authentication code was changed.
+**The user reports successful sign-in in build 12.** The final change was setting
+Anisette Serial Number to `C02000010000`, saving it, resetting adi.pb with headers
+preserved, and restarting on the same server. See `docs/WORKING-CONFIGURATION.md`
+for the full reported sequence and its limits.
+
+App refresh, SideStore self-refresh, session retention, and background refresh
+remain pending. The older failure reports below are historical observations.
 
 ## Current experimental branch
 

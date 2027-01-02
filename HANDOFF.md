@@ -1,13 +1,13 @@
 # SideStore Reimagined — team handoff
 
-## Experimental auth follow-up branch
+## Latest result and working settings
 
-Read `docs/LOGIN-INIT-FAILURE.md` first on this branch. The active dependency patch
-is now `patches/sidesign-identity-followup.patch`; the original PR 15 diff is
-retained separately for attribution and comparison. Build 11 succeeded but its
-live login still failed at Apple's init request. This branch tests matching
-client metadata and adds privacy-conscious request-shape diagnostics. It has
-not been confirmed to fix login on a device.
+Read `docs/WORKING-CONFIGURATION.md` first. The user now reports successful login
+in build 12 after the serial/profile reset sequence. App refresh and self-refresh
+still need device verification. The active dependency patch remains
+`patches/sidesign-identity-followup.patch`; the original PR 15 diff is retained
+for attribution and comparison. Do not change the working profile or claim a
+universal fix from this single reported result.
 
 ## Goal
 

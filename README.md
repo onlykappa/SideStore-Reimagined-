@@ -8,8 +8,9 @@ An unofficial personal SideStore fork focused on restoring Apple Account login
 - **Sanitized log findings:** [docs/LOG-FINDINGS.md](docs/LOG-FINDINGS.md)
 - **Build/download:** [GitHub Actions](https://github.com/onlykappa/SideStore-Reimagined-/actions/workflows/reimagined.yml)
 
-The patch is based on SideSign PR #15. It has not yet been validated on this
-user's device. An IPA artifact appears only after the Mac build succeeds; install
+The patch is based on SideSign PR #15. The user reports successful sign-in in
+build 12 after the [working profile setup](docs/WORKING-CONFIGURATION.md).
+App refresh and self-refresh still need device verification. An IPA artifact appears only after the Mac build succeeds; install
 it using an account/device signing tool such as iLoader. Apple free-account apps
 still expire after seven days and need refreshing.
 

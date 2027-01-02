@@ -10,8 +10,10 @@
 - Verified locally: fresh patch applicability, migration from the first patch,
   repeatable preparation, byte-for-byte patch/source agreement, shell syntax,
   and whitespace. Native Swift tests/build are pending.
-- Runner selection is awaiting the owner's answer because build 11 used the
-  working Intel workflow, unlike their earlier explicit xcode-27 request.
+- The owner approved proceeding with the working Intel setup used by build 11.
+  The experimental build has been dispatched on `fix/auth-identity-payload`.
+  It uses `macos-15-intel` and the image's latest stable Xcode, matching build 11.
+  Follow the branch's latest Actions run for native test/archive results.
 
 The sections below retain earlier project history.
 

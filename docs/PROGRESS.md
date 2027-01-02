@@ -9,7 +9,7 @@
 - Follow-up source and tests are prepared; see `docs/LOGIN-INIT-FAILURE.md`.
 - Verified locally: fresh patch applicability, migration from the first patch,
   repeatable preparation, byte-for-byte patch/source agreement, shell syntax,
-  and whitespace. Native Swift tests have now passed; archive/IPA is pending.
+  and whitespace. Native Swift tests and the app archive/IPA build have passed.
 - The owner approved proceeding with the working Intel setup used by build 11.
   The experimental build has been dispatched on `fix/auth-identity-payload`.
   It uses `macos-15-intel` and the image's latest stable Xcode, matching build 11.
@@ -91,3 +91,19 @@ login is claimed until its corresponding validation is recorded here.
 - Safe-diagnostics tests and expanded login-request tests passed on the Mac.
 - Packaging tools / app archive / artifact upload still pending at this checkpoint.
 - No claim of live Apple login success; the next IPA requires phone testing.
+
+## Build 12 completed successfully
+
+- Run `53222920896` succeeded in about 20 minutes.
+- All seven login-request tests passed, along with the safe-diagnostics checks.
+- Xcode reported `ARCHIVE SUCCEEDED`; fake signing, IPA ZIP integrity checking,
+  checksum generation, and artifact upload completed successfully.
+- Download: https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53222920896/artifacts/18435681321
+- Artifact: `SideStore-Reimagined-12` (ZIP containing the IPA and SHA256SUMS).
+- Build source: `6ba1c82b3010ab81ce132b282e795cec20546fb8`.
+- The Cloud CLI artifact download returned a transport error. Local binary
+  inspection was not completed; the GitHub artifact remains the delivery path.
+- Physical-device sign-in and refresh are still unverified for this candidate.
+  Install/sign the IPA with iLoader and retry sign-in once. If it fails, the
+  new `AuthIdentity-v2` console line reports presence/matching booleans without
+  revealing the actual identity values or credentials.

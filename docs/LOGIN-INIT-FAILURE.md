@@ -44,3 +44,11 @@ cryptographic operation, password handling, Anisette state, or pairing data.
 This is a test candidate, not a confirmed fix. The first device retry must show
 the new marker, its presence/matching flags, and the resulting failure stage or
 successful 2FA transition. A green build alone does not validate Apple login.
+
+## Candidate delivery
+
+Build 12 passed all seven request tests and produced the experimental IPA:
+https://github.com/onlykappa/SideStore-Reimagined-/actions/runs/53222920896/artifacts/18435681321
+
+The ZIP contains `SideStore-Reimagined.ipa` for signing/installing with iLoader.
+This is ready for a device test, not a confirmed live-login fix.

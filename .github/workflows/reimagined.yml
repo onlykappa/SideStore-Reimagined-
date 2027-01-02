@@ -48,7 +48,9 @@ jobs:
           swift test --package-path Dependencies/SideSign --filter GrandSlamHeadersTests \
             2>&1 | tee build/reimagined/header-tests.log
       - name: Install packaging tools
-        run: brew install ldid || command -v ldid
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: command -v ldid || brew install ldid || command -v ldid
       - name: Build installable IPA
         run: |
           set -o pipefail
